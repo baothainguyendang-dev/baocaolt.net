@@ -10,7 +10,7 @@ namespace QuanLyBanXoi
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new FormMain());
+            Application.Run(new FormDangNhap());
         }
     }
 }
