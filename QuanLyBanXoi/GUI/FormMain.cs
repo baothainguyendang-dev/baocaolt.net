@@ -70,13 +70,7 @@ namespace QuanLyBanXoi.GUI
             btnThongKe.Click += (s, e) =>
             {
                 ActivateButton(btnThongKe);
-
-                MessageBox.Show(
-                    "Chức năng của Thành viên 3 (Đang phát triển)!",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
+                OpenChildForm(new FormThongKe(), "THỐNG KÊ && LỊCH SỬ");
             };
 
             // Quản lý thực đơn
