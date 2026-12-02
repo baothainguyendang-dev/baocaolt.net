@@ -226,4 +226,9 @@ namespace QuanLyBanXoi.GUI
             frm.ShowDialog(this);
         }
     }
+<<<<<<< HEAD
 }
+=======
+}
+ 
+>>>>>>> e4a5affc22c28e6d8129256711656f31db5dd4db
