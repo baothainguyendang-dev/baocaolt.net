@@ -55,3 +55,29 @@ INSERT INTO Topping (TenTopping, DonGia) VALUES
 (N'Lạp xưởng', 10000),
 (N'Ruốc thịt', 5000);
 GO
+
+
+IF OBJECT_ID('dbo.TaiKhoan', 'U') IS NULL
+BEGIN
+    CREATE TABLE TaiKhoan (
+        MaTK INT IDENTITY(1,1) PRIMARY KEY,
+        TenDangNhap NVARCHAR(50) NOT NULL UNIQUE,
+        MatKhau NVARCHAR(100) NOT NULL,
+        HoTen NVARCHAR(100),
+        VaiTro NVARCHAR(50) DEFAULT N'Nhân viên'
+    );
+
+    INSERT INTO TaiKhoan (TenDangNhap, MatKhau, HoTen, VaiTro)
+    VALUES
+        (N'admin', N'123456', N'Quản trị viên', N'Admin'),
+        (N'nhanvien', N'123456', N'Nhân viên bán hàng', N'Nhân viên');
+END
+GO
+ALTER TABLE TaiKhoan
+ADD Quyen NVARCHAR(50) DEFAULT N'Nhân viên';
+GO
+
+UPDATE TaiKhoan
+SET Quyen = N'Admin'
+WHERE TenDangNhap = N'admin';
+GO

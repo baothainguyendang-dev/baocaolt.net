@@ -5,8 +5,8 @@ namespace QuanLyBanXoi.DAL
 {
     public class DBConnect
     {
-        private readonly string _connectionString = 
-            @"Server=.\SQLEXPRESS;Database=QuanLyBanXoi;Trusted_Connection=True;TrustServerCertificate=True;";
+        private readonly string _connectionString =
+            @"Data Source=ADMIN-PC\SQLEXPRESS;Initial Catalog=QuanLyBanXoi;Integrated Security=True;TrustServerCertificate=True;";
 
         public SqlConnection GetConnection()
         {
