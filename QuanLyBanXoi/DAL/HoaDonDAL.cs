@@ -16,6 +16,11 @@ namespace QuanLyBanXoi.DAL
             string ghiChu,
             DataTable chiTiet)
         {
+            if (chiTiet == null || chiTiet.Rows.Count == 0)
+            {
+                throw new Exception("Giỏ hàng đang trống!");
+            }
+
             using (SqlConnection conn = _db.GetConnection())
             {
                 conn.Open();
@@ -42,11 +47,13 @@ namespace QuanLyBanXoi.DAL
                                 string.IsNullOrWhiteSpace(tenKhach)
                                 ? "Khách lẻ" : tenKhach;
 
-                            cmd.Parameters.Add("@TongTien",
-                                SqlDbType.Decimal).Value = tongTien;
+                            SqlParameter pTongTien =
+                                cmd.Parameters.Add("@TongTien",
+                                SqlDbType.Decimal);
 
-                            cmd.Parameters["@TongTien"].Precision = 18;
-                            cmd.Parameters["@TongTien"].Scale = 0;
+                            pTongTien.Precision = 18;
+                            pTongTien.Scale = 0;
+                            pTongTien.Value = tongTien;
 
                             cmd.Parameters.Add("@GhiChu",
                                 SqlDbType.NVarChar, 255).Value =
@@ -81,14 +88,18 @@ namespace QuanLyBanXoi.DAL
 
                                 cmd.Parameters.Add("@ToppingKem",
                                     SqlDbType.NVarChar, 255).Value =
-                                    row["TenTopping"] ?? DBNull.Value;
+                                    row.IsNull("TenTopping")
+                                    ? DBNull.Value
+                                    : row["TenTopping"];
 
-                                SqlParameter p = cmd.Parameters.Add(
-                                    "@ThanhTien", SqlDbType.Decimal);
+                                SqlParameter pThanhTien =
+                                    cmd.Parameters.Add("@ThanhTien",
+                                    SqlDbType.Decimal);
 
-                                p.Precision = 18;
-                                p.Scale = 0;
-                                p.Value = Convert.ToDecimal(row["ThanhTien"]);
+                                pThanhTien.Precision = 18;
+                                pThanhTien.Scale = 0;
+                                pThanhTien.Value =
+                                    Convert.ToDecimal(row["ThanhTien"]);
 
                                 cmd.ExecuteNonQuery();
                             }

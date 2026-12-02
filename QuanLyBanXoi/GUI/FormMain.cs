@@ -1,3 +1,4 @@
+
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -15,11 +16,11 @@ namespace QuanLyBanXoi.GUI
         private Form? activeForm = null;
         private Button? currentButton = null;
 
-        // Bảng màu hiện đại
+        // Bảng màu
         private readonly Color clrSidebar = Color.FromArgb(30, 39, 46);
         private readonly Color clrSidebarHover = Color.FromArgb(47, 54, 64);
-        private readonly Color clrAccent = Color.FromArgb(230, 126, 34); // Cam ấm áp
-        private readonly Color clrHeader = Color.FromArgb(243, 156, 18); // Vàng nghệ
+        private readonly Color clrAccent = Color.FromArgb(230, 126, 34);
+        private readonly Color clrHeader = Color.FromArgb(243, 156, 18);
 
         public FormMain(TaiKhoanDTO tk)
         {
@@ -28,7 +29,10 @@ namespace QuanLyBanXoi.GUI
 
             if (_taiKhoan.Quyen == "Admin")
             {
-                OpenChildForm(new FormQuanLyMon(), "QUẢN LÝ THỰC ĐƠN && TOPPING");
+                OpenChildForm(
+                    new FormQuanLyMon(),
+                    "QUẢN LÝ THỰC ĐƠN & TOPPING"
+                );
             }
             else
             {
@@ -57,27 +61,47 @@ namespace QuanLyBanXoi.GUI
                 Font = new Font("Segoe UI", 13.5f, FontStyle.Bold),
                 TextAlign = ContentAlignment.MiddleCenter
             };
+
             pnlLogo.Controls.Add(lblLogo);
 
             // Các nút điều hướng
             Button btnThongKe = CreateMenuButton("📊  Thống Kê && Lịch Sử");
-            btnThongKe.Click += (s, e) => {
+
+            btnThongKe.Click += (s, e) =>
+            {
                 ActivateButton(btnThongKe);
-                MessageBox.Show("Chức năng của Thành viên 3 (Đang phát triển)!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                MessageBox.Show(
+                    "Chức năng của Thành viên 3 (Đang phát triển)!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
             };
 
+            // Quản lý thực đơn
             Button btnQuanLyMon = CreateMenuButton("📋  Quản Lý Thực Đơn");
-            btnQuanLyMon.Click += (s, e) => {
+
+            btnQuanLyMon.Click += (s, e) =>
+            {
                 ActivateButton(btnQuanLyMon);
-                OpenChildForm(new FormQuanLyMon(), "QUẢN LÝ THỰC ĐƠN && TOPPING");
+
+                OpenChildForm(
+                    new FormQuanLyMon(),
+                    "QUẢN LÝ THỰC ĐƠN & TOPPING"
+                );
             };
 
+            // Bán hàng và lập đơn
             Button btnBanHang = CreateMenuButton("🛒  Bán Hàng && Lập Đơn");
-            btnBanHang.Click += (s, e) => {
+
+            btnBanHang.Click += (s, e) =>
+            {
                 ActivateButton(btnBanHang);
                OpenChildForm(new frmGioHang(), "BÁN HÀNG && LẬP ĐƠN");
             };
 
+            // Phân quyền
             if (_taiKhoan.Quyen != "Admin")
             {
                 btnQuanLyMon.Enabled = false;
@@ -88,22 +112,30 @@ namespace QuanLyBanXoi.GUI
                 ActivateButton(btnQuanLyMon);
             }
 
-            // Nút dưới đáy
+            // Đăng xuất
             Button btnDangXuat = CreateMenuButton("🔄  Đăng Xuất");
             btnDangXuat.Dock = DockStyle.Bottom;
             btnDangXuat.BackColor = Color.FromArgb(41, 128, 185);
-            btnDangXuat.Click += (s, e) => {
+
+            btnDangXuat.Click += (s, e) =>
+            {
                 this.Hide();
+
                 FormDangNhap frmLogin = new FormDangNhap();
+
                 frmLogin.FormClosed += (sender, args) => this.Close();
+
                 frmLogin.Show();
             };
 
+            // Thoát
             Button btnThoat = CreateMenuButton("✖  Thoát Ứng Dụng");
             btnThoat.Dock = DockStyle.Bottom;
             btnThoat.BackColor = Color.FromArgb(192, 57, 43);
+
             btnThoat.Click += (s, e) => Application.Exit();
 
+            // Thêm điều khiển vào Sidebar
             pnlSidebar.Controls.Add(btnThongKe);
             pnlSidebar.Controls.Add(btnQuanLyMon);
             pnlSidebar.Controls.Add(btnBanHang);
@@ -168,6 +200,7 @@ namespace QuanLyBanXoi.GUI
             this.Controls.Add(pnlSidebar);
         }
 
+        // Tạo nút menu
         private Button CreateMenuButton(string text)
         {
             Button btn = new Button
@@ -183,13 +216,16 @@ namespace QuanLyBanXoi.GUI
                 Padding = new Padding(16, 0, 0, 0),
                 Cursor = Cursors.Hand
             };
+
             btn.FlatAppearance.BorderSize = 0;
 
             btn.MouseEnter += (s, e) => {
                 if (btn != currentButton && btn.Enabled && btn.Dock == DockStyle.Top)
                     btn.BackColor = clrSidebarHover;
             };
-            btn.MouseLeave += (s, e) => {
+
+            btn.MouseLeave += (s, e) =>
+            {
                 if (btn != currentButton && btn.Enabled && btn.Dock == DockStyle.Top)
                     btn.BackColor = clrSidebar;
             };
@@ -197,30 +233,40 @@ namespace QuanLyBanXoi.GUI
             return btn;
         }
 
+        // Đổi màu nút được chọn
         private void ActivateButton(Button btnSender)
         {
             if (currentButton != null && currentButton.Enabled)
             {
                 currentButton.BackColor = clrSidebar;
             }
+
             currentButton = btnSender;
             currentButton.BackColor = clrAccent;
         }
 
+        // Mở Form con trong vùng nội dung
         private void OpenChildForm(Form childForm, string title)
         {
             if (activeForm != null)
             {
                 activeForm.Close();
+                activeForm.Dispose();
             }
+
             activeForm = childForm;
+
             lblHeaderTitle.Text = title;
+
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.Dock = DockStyle.Fill;
+
             pnlContent.Controls.Clear();
             pnlContent.Controls.Add(childForm);
+
             childForm.Show();
+            childForm.BringToFront();
         }
     }
 }
