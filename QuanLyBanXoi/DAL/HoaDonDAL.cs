@@ -1,4 +1,4 @@
-﻿
+﻿using System.Configuration;
 using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
@@ -21,7 +21,7 @@ namespace QuanLyBanXoi.DAL
                 throw new Exception("Giỏ hàng đang trống!");
             }
 
-            using (SqlConnection conn = _db.GetConnection())
+            using (SqlConnection conn = DBConnect.GetConnection())
             {
                 conn.Open();
 

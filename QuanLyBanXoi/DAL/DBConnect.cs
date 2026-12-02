@@ -1,53 +1,80 @@
+using System;
+using System.Configuration;
 using System.Data;
-using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient; // Nếu project dùng System.Data.SqlClient thì đổi thành: using System.Data.SqlClient;
 
 namespace QuanLyBanXoi.DAL
 {
     public class DBConnect
     {
-        private readonly string _connectionString =
-            @"Data Source=ADMIN-PC\SQLEXPRESS;Initial Catalog=QuanLyBanXoi;Integrated Security=True;TrustServerCertificate=True;";
+        // Đọc chuỗi kết nối từ file App.config
+        public static string strCon = ConfigurationManager.ConnectionStrings["QuanLyBanXoiConn"]?.ConnectionString
+            ?? @"Server=.\SQLEXPRESS;Database=QuanLyBanXoi;Integrated Security=True;TrustServerCertificate=True;";
 
-        public SqlConnection GetConnection()
+        public static string connectionString = strCon;
+        public SqlConnection conn;
+
+        public DBConnect()
         {
-            return new SqlConnection(_connectionString);
+            conn = new SqlConnection(strCon);
+        }
+
+        public static SqlConnection GetConnection()
+        {
+            return new SqlConnection(strCon);
+        }
+
+        public static SqlConnection KetNoi()
+        {
+            return new SqlConnection(strCon);
+        }
+
+        public SqlConnection OpenConnection()
+        {
+            if (conn.State == ConnectionState.Closed)
+                conn.Open();
+            return conn;
         }
 
         // Hàm lấy dữ liệu (SELECT) trả về DataTable
         public DataTable ExecuteQuery(string query, SqlParameter[]? parameters = null)
         {
-            DataTable dt = new DataTable();
-            using (SqlConnection conn = GetConnection())
+            DataTable data = new DataTable();
+            using (SqlConnection connection = new SqlConnection(strCon))
             {
-                conn.Open();
-                using (SqlCommand cmd = new SqlCommand(query, conn))
+                connection.Open();
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     if (parameters != null)
-                        cmd.Parameters.AddRange(parameters);
-
-                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                     {
-                        adapter.Fill(dt);
+                        command.Parameters.AddRange(parameters);
+                    }
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(data);
                     }
                 }
             }
-            return dt;
+            return data;
         }
 
-        // Hàm thực thi Thêm / Sửa / Xóa (INSERT, UPDATE, DELETE)
+        // Hàm thực thi INSERT, UPDATE, DELETE trả về số dòng bị ảnh hưởng
         public int ExecuteNonQuery(string query, SqlParameter[]? parameters = null)
         {
-            using (SqlConnection conn = GetConnection())
+            int rowsAffected = 0;
+            using (SqlConnection connection = new SqlConnection(strCon))
             {
-                conn.Open();
-                using (SqlCommand cmd = new SqlCommand(query, conn))
+                connection.Open();
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     if (parameters != null)
-                        cmd.Parameters.AddRange(parameters);
-
-                    return cmd.ExecuteNonQuery();
+                    {
+                        command.Parameters.AddRange(parameters);
+                    }
+                    rowsAffected = command.ExecuteNonQuery();
                 }
             }
+            return rowsAffected;
         }
     }
 }
