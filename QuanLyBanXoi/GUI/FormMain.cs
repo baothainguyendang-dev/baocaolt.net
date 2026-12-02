@@ -75,7 +75,7 @@ namespace QuanLyBanXoi.GUI
             Button btnBanHang = CreateMenuButton("🛒  Bán Hàng && Lập Đơn");
             btnBanHang.Click += (s, e) => {
                 ActivateButton(btnBanHang);
-                MessageBox.Show("Chức năng của Thành viên 2 (Đang phát triển)!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+               OpenChildForm(new frmGioHang(), "BÁN HÀNG && LẬP ĐƠN");
             };
 
             if (_taiKhoan.Quyen != "Admin")
