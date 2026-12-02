@@ -32,24 +32,23 @@ namespace QuanLyBanXoi.GUI
             }
             else
             {
-                lblHeaderTitle.Text = "XIN CHÀO, " + _taiKhoan.HoTen.ToUpper();
+                lblHeaderTitle.Text = "HỆ THỐNG BÁN HÀNG QUÁN XÔI BÀ BÉO";
             }
         }
 
         private void SetupLayout()
         {
             this.Text = "Hệ Thống Quản Lý - Quán Xôi Bà Béo";
-            this.Size = new Size(1240, 750);
+            this.Size = new Size(1260, 760);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = Color.FromArgb(245, 246, 250);
 
-            // 1. Sidebar bên trái
+            // 1. Sidebar bên trái (Chỉ giữ Logo và Menu cho gọn)
             pnlSidebar.Dock = DockStyle.Left;
-            pnlSidebar.Width = 250;
+            pnlSidebar.Width = 260;
             pnlSidebar.BackColor = clrSidebar;
 
-            // Logo thương hiệu
-            Panel pnlLogo = new Panel { Dock = DockStyle.Top, Height = 80, BackColor = Color.FromArgb(24, 30, 36) };
+            Panel pnlLogo = new Panel { Dock = DockStyle.Top, Height = 85, BackColor = Color.FromArgb(24, 30, 36) };
             Label lblLogo = new Label
             {
                 Text = "🍚 QUÁN XÔI BÀ BÉO",
@@ -60,35 +59,7 @@ namespace QuanLyBanXoi.GUI
             };
             pnlLogo.Controls.Add(lblLogo);
 
-            // Thẻ thông tin người dùng (Có Padding để không bị dính sát viền)
-            Panel pnlUserCard = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 76,
-                BackColor = Color.FromArgb(39, 49, 58),
-                Padding = new Padding(15, 10, 15, 10)
-            };
-            Label lblUserName = new Label
-            {
-                Text = "👤 " + _taiKhoan.HoTen,
-                Dock = DockStyle.Top,
-                Height = 28,
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 10f, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleLeft
-            };
-            Label lblUserRole = new Label
-            {
-                Text = _taiKhoan.Quyen == "Admin" ? "★ Quản trị viên (Admin)" : "● Nhân viên bán hàng",
-                Dock = DockStyle.Fill,
-                ForeColor = _taiKhoan.Quyen == "Admin" ? Color.FromArgb(46, 204, 113) : Color.FromArgb(52, 152, 219),
-                Font = new Font("Segoe UI", 9f, FontStyle.Regular),
-                TextAlign = ContentAlignment.MiddleLeft
-            };
-            pnlUserCard.Controls.Add(lblUserRole);
-            pnlUserCard.Controls.Add(lblUserName);
-
-            // Các nút điều hướng (Dùng && để WinForms hiển thị đúng dấu &)
+            // Các nút điều hướng
             Button btnThongKe = CreateMenuButton("📊  Thống Kê && Lịch Sử");
             btnThongKe.Click += (s, e) => {
                 ActivateButton(btnThongKe);
@@ -136,25 +107,58 @@ namespace QuanLyBanXoi.GUI
             pnlSidebar.Controls.Add(btnThongKe);
             pnlSidebar.Controls.Add(btnQuanLyMon);
             pnlSidebar.Controls.Add(btnBanHang);
-            pnlSidebar.Controls.Add(pnlUserCard);
             pnlSidebar.Controls.Add(pnlLogo);
             pnlSidebar.Controls.Add(btnDangXuat);
             pnlSidebar.Controls.Add(btnThoat);
 
-            // 2. Header phía trên
+            // 2. Header phía trên (Chứa Tiêu đề bên trái + Thông tin User ở góc trên bên phải)
             pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Height = 62;
+            pnlHeader.Height = 68;
             pnlHeader.BackColor = clrHeader;
 
+            // Thẻ thông tin User nằm góc trên bên phải
+            Panel pnlUserTopRight = new Panel
+            {
+                Dock = DockStyle.Right,
+                Width = 310,
+                BackColor = Color.FromArgb(211, 132, 10), // Nền vàng cam đậm hơn nhẹ để nổi bật
+                Padding = new Padding(10, 8, 18, 8)
+            };
+
+            Label lblUserName = new Label
+            {
+                Text = "👤 " + _taiKhoan.HoTen,
+                Dock = DockStyle.Top,
+                Height = 28,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleRight
+            };
+
+            Label lblUserRole = new Label
+            {
+                Text = _taiKhoan.Quyen == "Admin" ? "★ Quản trị viên (Admin)" : "● Nhân viên bán hàng",
+                Dock = DockStyle.Fill,
+                ForeColor = Color.FromArgb(255, 248, 220),
+                Font = new Font("Segoe UI", 9f, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleRight
+            };
+
+            pnlUserTopRight.Controls.Add(lblUserRole);
+            pnlUserTopRight.Controls.Add(lblUserName);
+
+            // Tiêu đề chức năng bên trái Header
             lblHeaderTitle.Text = "HỆ THỐNG QUẢN LÝ QUÁN XÔI BÀ BÉO";
             lblHeaderTitle.Dock = DockStyle.Fill;
             lblHeaderTitle.ForeColor = Color.White;
             lblHeaderTitle.Font = new Font("Segoe UI", 14.5f, FontStyle.Bold);
             lblHeaderTitle.TextAlign = ContentAlignment.MiddleLeft;
-            lblHeaderTitle.Padding = new Padding(25, 0, 0, 0);
-            pnlHeader.Controls.Add(lblHeaderTitle);
+            lblHeaderTitle.Padding = new Padding(22, 0, 0, 0);
 
-            // 3. Vùng chứa nội dung chính (Có viền đệm xung quanh tạo cảm giác thoáng)
+            pnlHeader.Controls.Add(lblHeaderTitle);
+            pnlHeader.Controls.Add(pnlUserTopRight);
+
+            // 3. Vùng chứa nội dung chính
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.BackColor = Color.FromArgb(241, 242, 246);
             pnlContent.Padding = new Padding(12);
@@ -176,12 +180,11 @@ namespace QuanLyBanXoi.GUI
                 BackColor = clrSidebar,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
                 TextAlign = ContentAlignment.MiddleLeft,
-                Padding = new Padding(20, 0, 0, 0),
+                Padding = new Padding(16, 0, 0, 0),
                 Cursor = Cursors.Hand
             };
             btn.FlatAppearance.BorderSize = 0;
 
-            // Hiệu ứng đổi màu khi di chuột qua
             btn.MouseEnter += (s, e) => {
                 if (btn != currentButton && btn.Enabled && btn.Dock == DockStyle.Top)
                     btn.BackColor = clrSidebarHover;
