@@ -1,4 +1,3 @@
-
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -9,258 +8,221 @@ namespace QuanLyBanXoi.GUI
     public class FormMain : Form
     {
         private readonly TaiKhoanDTO _taiKhoan;
-        private Panel pnlSidebar = new Panel();
-        private Panel pnlHeader = new Panel();
-        private Panel pnlContent = new Panel();
-        private Label lblHeaderTitle = new Label();
-        private Form? activeForm = null;
-        private Button? currentButton = null;
 
-        // Bảng màu
-        private readonly Color clrSidebar = Color.FromArgb(30, 39, 46);
-        private readonly Color clrSidebarHover = Color.FromArgb(47, 54, 64);
-        private readonly Color clrAccent = Color.FromArgb(230, 126, 34);
-        private readonly Color clrHeader = Color.FromArgb(243, 156, 18);
-
-        public FormMain(TaiKhoanDTO tk)
+        public FormMain(TaiKhoanDTO taiKhoan)
         {
-            _taiKhoan = tk;
-            SetupLayout();
-
-            if (_taiKhoan.Quyen == "Admin")
-            {
-                OpenChildForm(
-                    new FormQuanLyMon(),
-                    "QUẢN LÝ THỰC ĐƠN & TOPPING"
-                );
-            }
-            else
-            {
-                lblHeaderTitle.Text = "HỆ THỐNG BÁN HÀNG QUÁN XÔI BÀ BÉO";
-            }
+            _taiKhoan = taiKhoan;
+            SetupUI();
         }
 
-        private void SetupLayout()
+        private void SetupUI()
         {
-            this.Text = "Hệ Thống Quản Lý - Quán Xôi Bà Béo";
-            this.Size = new Size(1260, 760);
+            this.Text = "HỆ THỐNG QUẢN LÝ QUÁN XÔI BÀ BÉO - TRANG CHỦ";
+            this.Size = new Size(1250, 750);
+            this.MinimumSize = new Size(1050, 620);
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = Color.FromArgb(245, 246, 250);
+            this.BackColor = Color.FromArgb(245, 242, 235);
 
-            // 1. Sidebar bên trái (Chỉ giữ Logo và Menu cho gọn)
-            pnlSidebar.Dock = DockStyle.Left;
-            pnlSidebar.Width = 260;
-            pnlSidebar.BackColor = clrSidebar;
-
-            Panel pnlLogo = new Panel { Dock = DockStyle.Top, Height = 85, BackColor = Color.FromArgb(24, 30, 36) };
-            Label lblLogo = new Label
+            // ================= 1. HEADER BANNER =================
+            Panel pnlHeader = new Panel
             {
-                Text = "🍚 QUÁN XÔI BÀ BÉO",
-                Dock = DockStyle.Fill,
-                ForeColor = Color.FromArgb(255, 211, 42),
-                Font = new Font("Segoe UI", 13.5f, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleCenter
+                Dock = DockStyle.Top,
+                Height = 75,
+                BackColor = Color.FromArgb(93, 53, 30),
+                Padding = new Padding(25, 0, 25, 0)
             };
 
-            pnlLogo.Controls.Add(lblLogo);
-
-            // Các nút điều hướng
-            Button btnThongKe = CreateMenuButton("📊  Thống Kê && Lịch Sử");
-
-            btnThongKe.Click += (s, e) =>
+            Label lblTitle = new Label
             {
+                Text = "🍚 QUÁN XÔI BÀ BÉO - HỆ THỐNG QUẢN LÝ BÁN HÀNG",
+                Dock = DockStyle.Left,
+                AutoSize = false,
+                Width = 680,
+                ForeColor = Color.FromArgb(255, 211, 42),
+                Font = new Font("Segoe UI", 16f, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+
+            Button btnDangXuat = new Button
+            {
+                Text = "Đăng xuất",
+                Dock = DockStyle.Right,
+                Width = 110,
+                Height = 38,
+                Margin = new Padding(10, 18, 0, 18),
+                BackColor = Color.FromArgb(231, 76, 60),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
+                Cursor = Cursors.Hand
                 ActivateButton(btnThongKe);
                 OpenChildForm(new FormThongKe(), "THỐNG KÊ && LỊCH SỬ");
             };
-
-            // Quản lý thực đơn
-            Button btnQuanLyMon = CreateMenuButton("📋  Quản Lý Thực Đơn");
-
-            btnQuanLyMon.Click += (s, e) =>
-            {
-                ActivateButton(btnQuanLyMon);
-
-                OpenChildForm(
-                    new FormQuanLyMon(),
-                    "QUẢN LÝ THỰC ĐƠN & TOPPING"
-                );
-            };
-
-            // Bán hàng và lập đơn
-            Button btnBanHang = CreateMenuButton("🛒  Bán Hàng && Lập Đơn");
-
-            btnBanHang.Click += (s, e) =>
-            {
-                ActivateButton(btnBanHang);
-               OpenChildForm(new frmGioHang(), "BÁN HÀNG && LẬP ĐƠN");
-            };
-
-            // Phân quyền
-            if (_taiKhoan.Quyen != "Admin")
-            {
-                btnQuanLyMon.Enabled = false;
-                btnQuanLyMon.ForeColor = Color.FromArgb(100, 110, 120);
-            }
-            else
-            {
-                ActivateButton(btnQuanLyMon);
-            }
-
-            // Đăng xuất
-            Button btnDangXuat = CreateMenuButton("🔄  Đăng Xuất");
-            btnDangXuat.Dock = DockStyle.Bottom;
-            btnDangXuat.BackColor = Color.FromArgb(41, 128, 185);
-
+            btnDangXuat.FlatAppearance.BorderSize = 0;
             btnDangXuat.Click += (s, e) =>
             {
                 this.Hide();
-
-                FormDangNhap frmLogin = new FormDangNhap();
-
-                frmLogin.FormClosed += (sender, args) => this.Close();
-
-                frmLogin.Show();
+                new FormDangNhap().ShowDialog();
+                this.Close();
             };
 
-            // Thoát
-            Button btnThoat = CreateMenuButton("✖  Thoát Ứng Dụng");
-            btnThoat.Dock = DockStyle.Bottom;
-            btnThoat.BackColor = Color.FromArgb(192, 57, 43);
-
-            btnThoat.Click += (s, e) => Application.Exit();
-
-            // Thêm điều khiển vào Sidebar
-            pnlSidebar.Controls.Add(btnThongKe);
-            pnlSidebar.Controls.Add(btnQuanLyMon);
-            pnlSidebar.Controls.Add(btnBanHang);
-            pnlSidebar.Controls.Add(pnlLogo);
-            pnlSidebar.Controls.Add(btnDangXuat);
-            pnlSidebar.Controls.Add(btnThoat);
-
-            // 2. Header phía trên (Chứa Tiêu đề bên trái + Thông tin User ở góc trên bên phải)
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Height = 68;
-            pnlHeader.BackColor = clrHeader;
-
-            // Thẻ thông tin User nằm góc trên bên phải
-            Panel pnlUserTopRight = new Panel
+            Label lblUser = new Label
             {
+                Text = $"👤 {_taiKhoan.HoTen} ({_taiKhoan.Quyen})",
                 Dock = DockStyle.Right,
-                Width = 310,
-                BackColor = Color.FromArgb(211, 132, 10), // Nền vàng cam đậm hơn nhẹ để nổi bật
-                Padding = new Padding(10, 8, 18, 8)
-            };
-
-            Label lblUserName = new Label
-            {
-                Text = "👤 " + _taiKhoan.HoTen,
-                Dock = DockStyle.Top,
-                Height = 28,
+                Width = 280,
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleRight
+                TextAlign = ContentAlignment.MiddleRight,
+                Padding = new Padding(0, 0, 15, 0)
             };
 
-            Label lblUserRole = new Label
+            pnlHeader.Controls.Add(lblTitle);
+            pnlHeader.Controls.Add(lblUser);
+            pnlHeader.Controls.Add(btnDangXuat);
+
+            // ================= 2. BỐ CỤC 3 CỘT =================
+            TableLayoutPanel tblMain = new TableLayoutPanel
             {
-                Text = _taiKhoan.Quyen == "Admin" ? "★ Quản trị viên (Admin)" : "● Nhân viên bán hàng",
                 Dock = DockStyle.Fill,
-                ForeColor = Color.FromArgb(255, 248, 220),
-                Font = new Font("Segoe UI", 9f, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleRight
+                ColumnCount = 3,
+                RowCount = 1,
+                Padding = new Padding(25, 25, 25, 25),
+                BackColor = Color.FromArgb(245, 242, 235)
             };
+            tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
+            tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
+            tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34f));
+            tblMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
-            pnlUserTopRight.Controls.Add(lblUserRole);
-            pnlUserTopRight.Controls.Add(lblUserName);
+            // ---------- CỘT 1: MENU & THỰC ĐƠN (XANH DƯƠNG) ----------
+            Panel col1 = CreateColumnCard("PHẦN 1: MENU & THỰC ĐƠN", "Dành cho Khách hàng & Nhân viên", Color.FromArgb(41, 128, 185));
+            Button btn1_1 = CreateMenuButton("1. Menu Phân loại Món Xôi\n(Xôi mặn, Xôi ngọt, Đồ uống)", Color.FromArgb(52, 152, 219));
+            Button btn1_2 = CreateMenuButton("2. Bảng Giá Topping Kèm Theo\n(Chả lụa, Trứng, Lạp xưởng, Ruốc...)", Color.FromArgb(52, 152, 219));
 
-            // Tiêu đề chức năng bên trái Header
-            lblHeaderTitle.Text = "HỆ THỐNG QUẢN LÝ QUÁN XÔI BÀ BÉO";
-            lblHeaderTitle.Dock = DockStyle.Fill;
-            lblHeaderTitle.ForeColor = Color.White;
-            lblHeaderTitle.Font = new Font("Segoe UI", 14.5f, FontStyle.Bold);
-            lblHeaderTitle.TextAlign = ContentAlignment.MiddleLeft;
-            lblHeaderTitle.Padding = new Padding(22, 0, 0, 0);
+            btn1_1.Click += (s, e) => new FormMenuThucDon(0).ShowDialog();
+            btn1_2.Click += (s, e) => new FormMenuTopping().ShowDialog();
 
-            pnlHeader.Controls.Add(lblHeaderTitle);
-            pnlHeader.Controls.Add(pnlUserTopRight);
+            AddButtonsToCard(col1, btn1_1, btn1_2);
 
-            // 3. Vùng chứa nội dung chính
-            pnlContent.Dock = DockStyle.Fill;
-            pnlContent.BackColor = Color.FromArgb(241, 242, 246);
-            pnlContent.Padding = new Padding(12);
+            // ---------- CỘT 2: BÁN HÀNG & THANH TOÁN (XANH LÁ) ----------
+            Panel col2 = CreateColumnCard("PHẦN 2: BÁN HÀNG & ĐƠN HÀNG", "Nghiệp vụ Order tại quầy", Color.FromArgb(39, 174, 96));
+            Button btn2_1 = CreateMenuButton("1. Tạo Đơn Hàng & Giỏ Hàng\n(Chọn xôi, topping, đồ uống)", Color.FromArgb(46, 204, 113));
+            Button btn2_2 = CreateMenuButton("2. Thanh Toán & In Hóa Đơn\n(Tính tiền, áp mã giảm giá, xuất bill)", Color.FromArgb(46, 204, 113));
 
-            this.Controls.Add(pnlContent);
+            btn2_1.Click += (s, e) => new frmGioHang().ShowDialog();
+            btn2_2.Click += (s, e) => new frmThanhToan().ShowDialog();
+
+            AddButtonsToCard(col2, btn2_1, btn2_2);
+
+            // ---------- CỘT 3: QUẢN TRỊ & BÁO CÁO (TÍM) ----------
+            Panel col3 = CreateColumnCard("PHẦN 3: QUẢN TRỊ & BÁO CÁO", "Quản lý thực đơn & doanh thu", Color.FromArgb(142, 68, 173));
+            Button btn3_1 = CreateMenuButton("1. Quản lý Món Xôi & Topping\n(Thêm, sửa, xóa món, cập nhật giá)", Color.FromArgb(155, 89, 182));
+            Button btn3_2 = CreateMenuButton("2. Báo Cáo Doanh Thu & Lịch Sử\n(Thống kê đơn hàng theo ngày)", Color.FromArgb(155, 89, 182));
+
+            bool isAdmin = string.Equals(_taiKhoan.Quyen, "Admin", StringComparison.OrdinalIgnoreCase);
+            btn3_1.Enabled = isAdmin;
+            btn3_2.Enabled = isAdmin;
+            if (!isAdmin)
+            {
+                btn3_1.BackColor = Color.LightGray;
+                btn3_2.BackColor = Color.LightGray;
+            }
+
+            btn3_1.Click += (s, e) => new FormQuanLyMon().ShowDialog();
+            btn3_2.Click += (s, e) => MessageBox.Show("Chức năng Báo cáo doanh thu đang được đồng bộ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            AddButtonsToCard(col3, btn3_1, btn3_2);
+
+            tblMain.Controls.Add(col1, 0, 0);
+            tblMain.Controls.Add(col2, 1, 0);
+            tblMain.Controls.Add(col3, 2, 0);
+
+            this.Controls.Add(tblMain);
             this.Controls.Add(pnlHeader);
-            this.Controls.Add(pnlSidebar);
         }
 
-        // Tạo nút menu
-        private Button CreateMenuButton(string text)
+        private Panel CreateColumnCard(string title, string subtitle, Color headerColor)
+        {
+            Panel card = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(12),
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle
+            };
+
+            Panel pnlCardHeader = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 80,
+                BackColor = headerColor,
+                Padding = new Padding(15, 12, 15, 10)
+            };
+
+            Label lblCardTitle = new Label
+            {
+                Text = title,
+                Dock = DockStyle.Top,
+                Height = 32,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 12f, FontStyle.Bold)
+            };
+
+            Label lblCardSub = new Label
+            {
+                Text = subtitle,
+                Dock = DockStyle.Bottom,
+                Height = 24,
+                ForeColor = Color.FromArgb(240, 240, 240),
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Italic)
+            };
+
+            pnlCardHeader.Controls.Add(lblCardSub);
+            pnlCardHeader.Controls.Add(lblCardTitle);
+            card.Controls.Add(pnlCardHeader);
+
+            return card;
+        }
+
+        private Button CreateMenuButton(string text, Color bgColor)
         {
             Button btn = new Button
             {
                 Text = text,
                 Dock = DockStyle.Top,
-                Height = 54,
+                Height = 95,
+                BackColor = bgColor,
+                ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                ForeColor = Color.FromArgb(236, 240, 241),
-                BackColor = clrSidebar,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleLeft,
-                Padding = new Padding(16, 0, 0, 0),
+                TextAlign = ContentAlignment.MiddleCenter,
                 Cursor = Cursors.Hand
             };
-
             btn.FlatAppearance.BorderSize = 0;
-
-            btn.MouseEnter += (s, e) => {
-                if (btn != currentButton && btn.Enabled && btn.Dock == DockStyle.Top)
-                    btn.BackColor = clrSidebarHover;
-            };
-
-            btn.MouseLeave += (s, e) =>
-            {
-                if (btn != currentButton && btn.Enabled && btn.Dock == DockStyle.Top)
-                    btn.BackColor = clrSidebar;
-            };
-
             return btn;
         }
 
-        // Đổi màu nút được chọn
-        private void ActivateButton(Button btnSender)
+        private void AddButtonsToCard(Panel card, params Button[] buttons)
         {
-            if (currentButton != null && currentButton.Enabled)
+            Panel pnlBody = new Panel
             {
-                currentButton.BackColor = clrSidebar;
+                Dock = DockStyle.Fill,
+                Padding = new Padding(20, 25, 20, 20),
+                BackColor = Color.White
+            };
+
+            for (int i = buttons.Length - 1; i >= 0; i--)
+            {
+                pnlBody.Controls.Add(buttons[i]);
+                if (i > 0)
+                {
+                    pnlBody.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 18 });
+                }
             }
 
-            currentButton = btnSender;
-            currentButton.BackColor = clrAccent;
-        }
-
-        // Mở Form con trong vùng nội dung
-        private void OpenChildForm(Form childForm, string title)
-        {
-            if (activeForm != null)
-            {
-                activeForm.Close();
-                activeForm.Dispose();
-            }
-
-            activeForm = childForm;
-
-            lblHeaderTitle.Text = title;
-
-            childForm.TopLevel = false;
-            childForm.FormBorderStyle = FormBorderStyle.None;
-            childForm.Dock = DockStyle.Fill;
-
-            pnlContent.Controls.Clear();
-            pnlContent.Controls.Add(childForm);
-
-            childForm.Show();
-            childForm.BringToFront();
+            card.Controls.Add(pnlBody);
+            pnlBody.BringToFront();
         }
     }
 }

@@ -10,7 +10,6 @@ namespace QuanLyBanXoi.GUI
     {
         private readonly MonXoiBUS _monBUS = new MonXoiBUS();
         private readonly ToppingBUS _toppingBUS = new ToppingBUS();
-        private readonly HoaDonBUS _hoaDonBUS = new HoaDonBUS();
 
         private DataTable dtGioHang = new DataTable();
 
@@ -248,7 +247,7 @@ namespace QuanLyBanXoi.GUI
                 "SỐ MÓN: " + tongSoLuong;
         }
 
-        // Thanh toán và lưu hóa đơn
+        // Mở Form thanh toán riêng
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
             if (dtGioHang.Rows.Count == 0)
@@ -257,47 +256,21 @@ namespace QuanLyBanXoi.GUI
                 return;
             }
 
-            string tenKhach =
-                Microsoft.VisualBasic.Interaction.InputBox(
-                    "Nhập tên khách hàng:",
-                    "Thông tin khách hàng",
-                    "Khách lẻ");
-
-            if (string.IsNullOrWhiteSpace(tenKhach))
+            using (frmThanhToan frm = new frmThanhToan(dtGioHang))
             {
-                tenKhach = "Khách lẻ";
-            }
+                if (frm.ShowDialog() == DialogResult.OK)
+                {
+                    // Xóa giỏ hàng sau khi thanh toán thành công
+                    dtGioHang.Clear();
 
-            string ghiChu =
-                Microsoft.VisualBasic.Interaction.InputBox(
-                    "Nhập ghi chú:",
-                    "Ghi chú hóa đơn",
-                    "");
+                    CapNhatTongTien();
 
-            var ketQua = _hoaDonBUS.ThanhToan(
-                tenKhach,
-                ghiChu,
-                dtGioHang);
+                    cboMonXoi.SelectedIndex = -1;
+                    cboTopping.SelectedIndex = -1;
+                    nudSoLuong.Value = 1;
 
-            if (ketQua.Success)
-            {
-                MessageBox.Show(
-                    ketQua.Message,
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                dtGioHang.Clear();
-
-                CapNhatTongTien();
-            }
-            else
-            {
-                MessageBox.Show(
-                    ketQua.Message,
-                    "Lỗi thanh toán",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    MessageBox.Show("Đã hoàn tất đơn hàng!");
+                }
             }
         }
 

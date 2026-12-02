@@ -55,3 +55,45 @@ INSERT INTO Topping (TenTopping, DonGia) VALUES
 (N'Lạp xưởng', 10000),
 (N'Ruốc thịt', 5000);
 GO
+
+select * from Topping
+USE QuanLyBanXoi;
+GO
+
+CREATE TABLE TaiKhoan (
+    TenDangNhap VARCHAR(50) PRIMARY KEY,
+    MatKhau VARCHAR(100) NOT NULL,
+    HoTen NVARCHAR(100) NOT NULL,
+    Quyen NVARCHAR(30) NOT NULL
+);
+GO
+
+INSERT INTO TaiKhoan (TenDangNhap, MatKhau, HoTen, Quyen) VALUES
+('toan', '123', N'Đỗ Quang Toàn (Chủ Quán)', 'Admin'),
+('thai', '123', N'Nguyen Dang Bao Thai', 'NhanVien'),
+('tanh', '123', N'Nuyen Cong Tuan Anh', 'NhanVien');
+GO
+DELETE FROM TaiKhoan WHERE TenDangNhap IN ('admin', 'nhanvien');
+UPDATE TaiKhoan
+SET Quyen = 'Admin'
+WHERE TenDangNhap = 'thai';
+UPDATE TaiKhoan
+SET Quyen = 'Admin'
+WHERE TenDangNhap = 'tanh';
+
+INSERT INTO MonXoi (TenMon, LoaiMon, DonGia, TrangThai)
+VALUES 
+    (N'Trà Đá', N'Đồ uống', 5000, N'Còn hàng'),
+    (N'Coca Cola', N'Đồ uống', 12000, N'Còn hàng'),
+    (N'Sữa Đậu Nành Nóng', N'Đồ uống', 10000, N'Còn hàng'),
+    (N'Trà Chanh', N'Đồ uống', 10000, N'Còn hàng');
+
+UPDATE TaiKhoan
+SET HoTen = N'Nguyễn Đặng Bảo Thái', Quyen = 'Admin'
+WHERE TenDangNhap = 'thai';
+
+UPDATE TaiKhoan
+SET HoTen = N'Nguyễn Công Tuấn Anh', Quyen = 'Admin'
+WHERE TenDangNhap = 'tanh';
+ALTER DATABASE QuanLyBanXoi SET AUTO_CLOSE OFF;
+GO

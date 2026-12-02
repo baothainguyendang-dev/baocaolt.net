@@ -1,3 +1,4 @@
+using System.Configuration;
 using System.Data;
 using Microsoft.Data.SqlClient;
 using QuanLyBanXoi.DTO;
