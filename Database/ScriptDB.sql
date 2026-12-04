@@ -55,28 +55,44 @@ INSERT INTO Topping (TenTopping, DonGia) VALUES
 (N'Ruốc thịt', 5000);
 GO
 
-
-IF OBJECT_ID('dbo.TaiKhoan', 'U') IS NULL
-BEGIN
-    CREATE TABLE TaiKhoan (
-        MaTK INT IDENTITY(1,1) PRIMARY KEY,
-        TenDangNhap NVARCHAR(50) NOT NULL UNIQUE,
-        MatKhau NVARCHAR(100) NOT NULL,
-        HoTen NVARCHAR(100),
-        VaiTro NVARCHAR(50) DEFAULT N'Nhân viên'
-    );
-
-    INSERT INTO TaiKhoan (TenDangNhap, MatKhau, HoTen, VaiTro)
-    VALUES
-        (N'admin', N'123456', N'Quản trị viên', N'Admin'),
-        (N'nhanvien', N'123456', N'Nhân viên bán hàng', N'Nhân viên');
-END
+select * from Topping
+USE QuanLyBanXoi;
 GO
-ALTER TABLE TaiKhoan
-ADD Quyen NVARCHAR(50) DEFAULT N'Nhân viên';
+
+CREATE TABLE TaiKhoan (
+    TenDangNhap VARCHAR(50) PRIMARY KEY,
+    MatKhau VARCHAR(100) NOT NULL,
+    HoTen NVARCHAR(100) NOT NULL,
+    Quyen NVARCHAR(30) NOT NULL
+);
 GO
+
+INSERT INTO TaiKhoan (TenDangNhap, MatKhau, HoTen, Quyen) VALUES
+('toan', '123', N'Đỗ Quang Toàn (Chủ Quán)', 'Admin'),
+('thai', '123', N'Nguyen Dang Bao Thai', 'NhanVien'),
+('tanh', '123', N'Nuyen Cong Tuan Anh', 'NhanVien');
+GO
+DELETE FROM TaiKhoan WHERE TenDangNhap IN ('admin', 'nhanvien');
+UPDATE TaiKhoan
+SET Quyen = 'Admin'
+WHERE TenDangNhap = 'thai';
+UPDATE TaiKhoan
+SET Quyen = 'Admin'
+WHERE TenDangNhap = 'tanh';
+
+INSERT INTO MonXoi (TenMon, LoaiMon, DonGia, TrangThai)
+VALUES 
+    (N'Trà Đá', N'Đồ uống', 5000, N'Còn hàng'),
+    (N'Coca Cola', N'Đồ uống', 12000, N'Còn hàng'),
+    (N'Sữa Đậu Nành Nóng', N'Đồ uống', 10000, N'Còn hàng'),
+    (N'Trà Chanh', N'Đồ uống', 10000, N'Còn hàng');
 
 UPDATE TaiKhoan
-SET Quyen = N'Admin'
-WHERE TenDangNhap = N'admin';
+SET HoTen = N'Nguyễn Đặng Bảo Thái', Quyen = 'Admin'
+WHERE TenDangNhap = 'thai';
+
+UPDATE TaiKhoan
+SET HoTen = N'Nguyễn Công Tuấn Anh', Quyen = 'Admin'
+WHERE TenDangNhap = 'tanh';
+ALTER DATABASE QuanLyBanXoi SET AUTO_CLOSE OFF;
 GO
