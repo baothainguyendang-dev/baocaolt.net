@@ -30,13 +30,13 @@
         {
             lblTieuDe = new Label();
             grpChonMon = new GroupBox();
-            lblMonXoi = new Label();
-            lblSoLuong = new Label();
-            lblTopping = new Label();
-            cboMonXoi = new ComboBox();
-            cboTopping = new ComboBox();
-            nudSoLuong = new NumericUpDown();
             btnThem = new Button();
+            nudSoLuong = new NumericUpDown();
+            cboTopping = new ComboBox();
+            cboMonXoi = new ComboBox();
+            lblTopping = new Label();
+            lblSoLuong = new Label();
+            lblMonXoi = new Label();
             dgvGioHang = new DataGridView();
             btnSua = new Button();
             btnXoa = new Button();
@@ -44,6 +44,8 @@
             btnThanhToan = new Button();
             lblTongTien = new Label();
             lblSoMon = new Label();
+            lblChonNuoc = new Label();
+            cboNuoc = new ComboBox();
             grpChonMon.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudSoLuong).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvGioHang).BeginInit();
@@ -62,6 +64,8 @@
             // 
             // grpChonMon
             // 
+            grpChonMon.Controls.Add(cboNuoc);
+            grpChonMon.Controls.Add(lblChonNuoc);
             grpChonMon.Controls.Add(btnThem);
             grpChonMon.Controls.Add(nudSoLuong);
             grpChonMon.Controls.Add(cboTopping);
@@ -76,6 +80,58 @@
             grpChonMon.TabStop = false;
             grpChonMon.Text = "THÔNG TIN MÓN XÔI";
             // 
+            // btnThem
+            // 
+            btnThem.Location = new Point(773, 104);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(150, 40);
+            btnThem.TabIndex = 6;
+            btnThem.Text = "THÊM VÀO GIỎ";
+            btnThem.UseVisualStyleBackColor = true;
+            // 
+            // nudSoLuong
+            // 
+            nudSoLuong.Location = new Point(587, 104);
+            nudSoLuong.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudSoLuong.Name = "nudSoLuong";
+            nudSoLuong.Size = new Size(180, 31);
+            nudSoLuong.TabIndex = 5;
+            nudSoLuong.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // cboTopping
+            // 
+            cboTopping.FormattingEnabled = true;
+            cboTopping.Location = new Point(587, 41);
+            cboTopping.Name = "cboTopping";
+            cboTopping.Size = new Size(220, 33);
+            cboTopping.TabIndex = 4;
+            // 
+            // cboMonXoi
+            // 
+            cboMonXoi.FormattingEnabled = true;
+            cboMonXoi.Location = new Point(198, 38);
+            cboMonXoi.Name = "cboMonXoi";
+            cboMonXoi.Size = new Size(182, 33);
+            cboMonXoi.TabIndex = 3;
+            // 
+            // lblTopping
+            // 
+            lblTopping.AutoSize = true;
+            lblTopping.Location = new Point(448, 41);
+            lblTopping.Name = "lblTopping";
+            lblTopping.Size = new Size(123, 25);
+            lblTopping.TabIndex = 2;
+            lblTopping.Text = "Chọn topping";
+            // 
+            // lblSoLuong
+            // 
+            lblSoLuong.AutoSize = true;
+            lblSoLuong.Location = new Point(448, 102);
+            lblSoLuong.Name = "lblSoLuong";
+            lblSoLuong.Size = new Size(85, 25);
+            lblSoLuong.TabIndex = 1;
+            lblSoLuong.Text = "Số lượng";
+            // 
             // lblMonXoi
             // 
             lblMonXoi.AutoSize = true;
@@ -84,58 +140,6 @@
             lblMonXoi.Size = new Size(124, 25);
             lblMonXoi.TabIndex = 0;
             lblMonXoi.Text = "Chọn món xôi";
-            // 
-            // lblSoLuong
-            // 
-            lblSoLuong.AutoSize = true;
-            lblSoLuong.Location = new Point(35, 104);
-            lblSoLuong.Name = "lblSoLuong";
-            lblSoLuong.Size = new Size(85, 25);
-            lblSoLuong.TabIndex = 1;
-            lblSoLuong.Text = "Số lượng";
-            // 
-            // lblTopping
-            // 
-            lblTopping.AutoSize = true;
-            lblTopping.Location = new Point(562, 41);
-            lblTopping.Name = "lblTopping";
-            lblTopping.Size = new Size(123, 25);
-            lblTopping.TabIndex = 2;
-            lblTopping.Text = "Chọn topping";
-            // 
-            // cboMonXoi
-            // 
-            cboMonXoi.FormattingEnabled = true;
-            cboMonXoi.Location = new Point(198, 38);
-            cboMonXoi.Name = "cboMonXoi";
-            cboMonXoi.Size = new Size(220, 33);
-            cboMonXoi.TabIndex = 3;
-            // 
-            // cboTopping
-            // 
-            cboTopping.FormattingEnabled = true;
-            cboTopping.Location = new Point(686, 38);
-            cboTopping.Name = "cboTopping";
-            cboTopping.Size = new Size(220, 33);
-            cboTopping.TabIndex = 4;
-            // 
-            // nudSoLuong
-            // 
-            nudSoLuong.Location = new Point(200, 102);
-            nudSoLuong.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudSoLuong.Name = "nudSoLuong";
-            nudSoLuong.Size = new Size(180, 31);
-            nudSoLuong.TabIndex = 5;
-            nudSoLuong.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            // 
-            // btnThem
-            // 
-            btnThem.Location = new Point(573, 102);
-            btnThem.Name = "btnThem";
-            btnThem.Size = new Size(150, 40);
-            btnThem.TabIndex = 6;
-            btnThem.Text = "THÊM VÀO GIỎ";
-            btnThem.UseVisualStyleBackColor = true;
             // 
             // dgvGioHang
             // 
@@ -205,6 +209,24 @@
             lblSoMon.TabIndex = 8;
             lblSoMon.Text = "SỐ MÓN: 0";
             // 
+            // lblChonNuoc
+            // 
+            lblChonNuoc.AutoSize = true;
+            lblChonNuoc.Location = new Point(46, 106);
+            lblChonNuoc.Name = "lblChonNuoc";
+            lblChonNuoc.Size = new Size(99, 25);
+            lblChonNuoc.TabIndex = 7;
+            lblChonNuoc.Text = "Chọn nước";
+            // 
+            // cboNuoc
+            // 
+            cboNuoc.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboNuoc.FormattingEnabled = true;
+            cboNuoc.Location = new Point(198, 98);
+            cboNuoc.Name = "cboNuoc";
+            cboNuoc.Size = new Size(182, 33);
+            cboNuoc.TabIndex = 8;
+            // 
             // frmGioHang
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -250,5 +272,7 @@
         private Button btnThanhToan;
         private Label lblTongTien;
         private Label lblSoMon;
+        private Label lblChonNuoc;
+        private ComboBox cboNuoc;
     }
 }
