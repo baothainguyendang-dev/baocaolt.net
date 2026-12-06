@@ -68,9 +68,6 @@ namespace QuanLyBanXoi.GUI
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
                 Cursor = Cursors.Hand,
-               
-             
-                OpenChildForm(new FormThongKe(), "THỐNG KÊ && LỊCH SỬ");
             };
 
             btnDangXuat.FlatAppearance.BorderSize = 0;
@@ -304,7 +301,7 @@ namespace QuanLyBanXoi.GUI
             tblMenu.Controls.Add(grp1, 0, 0);
             tblMenu.Controls.Add(grp2, 0, 1);
             tblMenu.Controls.Add(grp3, 0, 2);
-            AddButtonsToCard(col3, btn3_1, btn3_2);
+            
 
             tblBody.Controls.Add(pnlPoster, 0, 0);
             tblBody.Controls.Add(tblMenu, 1, 0);
