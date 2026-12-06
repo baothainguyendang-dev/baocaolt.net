@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using QuanLyBanXoi.BUS;
@@ -55,24 +54,43 @@ namespace QuanLyBanXoi.GUI
 
                 maHDHienTai = Convert.ToInt32(row["MaHD"]);
 
-                lblMaHDValue.Text = row["MaVanDon"].ToString();
-                lblTenKhach.Text = row["TenKhach"].ToString();
+                // Giữ lại chữ tiêu đề trước khi nối dữ liệu từ SQL
+                lblMaHDValue.Text = "Mã hóa đơn: " + row["MaVanDon"].ToString();
+                lblTenKhach.Text = "Khách hàng: " + row["TenKhach"].ToString();
 
-                lblNgayLap.Text =
+                lblNgayLap.Text = "Ngày lập: " +
                     Convert.ToDateTime(row["NgayLap"])
                     .ToString("dd/MM/yyyy HH:mm");
 
-                lblTongTien.Text =
+                lblTongTien.Text = "Tổng tiền: " +
                     Convert.ToDecimal(row["TongTien"])
                     .ToString("N0") + " VNĐ";
 
-                lblGhiChu.Text =
-                    row["GhiChu"] == DBNull.Value
+                lblGhiChu.Text = "Ghi chú: " +
+                    (row["GhiChu"] == DBNull.Value || string.IsNullOrWhiteSpace(row["GhiChu"].ToString())
                     ? "Không có"
-                    : row["GhiChu"].ToString();
+                    : row["GhiChu"].ToString());
 
                 dgvChiTiet.DataSource =
                     _donHangBUS.LayChiTietDonHang(maHDHienTai);
+
+                // Việt hóa tên cột và định dạng tiền bảng chi tiết
+                if (dgvChiTiet.Columns.Count > 0)
+                {
+                    if (dgvChiTiet.Columns.Contains("MaMon"))
+                        dgvChiTiet.Columns["MaMon"].HeaderText = "Mã món";
+                    if (dgvChiTiet.Columns.Contains("TenMon"))
+                        dgvChiTiet.Columns["TenMon"].HeaderText = "Tên món";
+                    if (dgvChiTiet.Columns.Contains("SoLuong"))
+                        dgvChiTiet.Columns["SoLuong"].HeaderText = "Số lượng";
+                    if (dgvChiTiet.Columns.Contains("Topping"))
+                        dgvChiTiet.Columns["Topping"].HeaderText = "Topping";
+                    if (dgvChiTiet.Columns.Contains("ThanhTien"))
+                    {
+                        dgvChiTiet.Columns["ThanhTien"].HeaderText = "Thành tiền";
+                        dgvChiTiet.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
+                    }
+                }
 
                 btnGuiDanhGia.Enabled = true;
             }
@@ -146,7 +164,7 @@ namespace QuanLyBanXoi.GUI
             }
         }
 
-        // Nút làm mới
+        // Nút làm mới (giữ nguyên tiêu đề thay vì xóa trắng)
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             maHDHienTai = 0;
@@ -154,11 +172,11 @@ namespace QuanLyBanXoi.GUI
             txtMaHD.Clear();
             txtNhanXet.Clear();
 
-            lblMaHDValue.Text = "";
-            lblTenKhach.Text = "";
-            lblNgayLap.Text = "";
-            lblTongTien.Text = "";
-            lblGhiChu.Text = "";
+            lblMaHDValue.Text = "Mã hóa đơn:";
+            lblTenKhach.Text = "Khách hàng:";
+            lblNgayLap.Text = "Ngày lập:";
+            lblTongTien.Text = "Tổng tiền:";
+            lblGhiChu.Text = "Ghi chú:";
 
             dgvChiTiet.DataSource = null;
 
