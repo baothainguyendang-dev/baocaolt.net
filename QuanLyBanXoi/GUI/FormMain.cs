@@ -54,9 +54,8 @@ namespace QuanLyBanXoi.GUI
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
-                Cursor = Cursors.Hand
-                ActivateButton(btnThongKe);
-                OpenChildForm(new FormThongKe(), "THỐNG KÊ && LỊCH SỬ");
+                Cursor = Cursors.Hand,
+               
             };
             btnDangXuat.FlatAppearance.BorderSize = 0;
             btnDangXuat.Click += (s, e) =>
@@ -130,8 +129,7 @@ namespace QuanLyBanXoi.GUI
             }
 
             btn3_1.Click += (s, e) => new FormQuanLyMon().ShowDialog();
-            btn3_2.Click += (s, e) => MessageBox.Show("Chức năng Báo cáo doanh thu đang được đồng bộ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+            btn3_2.Click += (s, e) => new FormThongKe().ShowDialog();
             AddButtonsToCard(col3, btn3_1, btn3_2);
 
             tblMain.Controls.Add(col1, 0, 0);
