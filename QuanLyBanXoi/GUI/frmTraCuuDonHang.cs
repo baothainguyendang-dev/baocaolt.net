@@ -16,6 +16,7 @@ namespace QuanLyBanXoi.GUI
         public frmTraCuuDonHang()
         {
             InitializeComponent();
+            ThemeHelper.ApplyTheme(this);
 
             cboSoSao.Items.Clear();
             cboSoSao.Items.Add("1 sao - Rất không hài lòng");

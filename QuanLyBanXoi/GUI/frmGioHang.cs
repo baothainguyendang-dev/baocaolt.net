@@ -18,6 +18,7 @@ namespace QuanLyBanXoi.GUI
         public frmGioHang()
         {
             InitializeComponent();
+            ThemeHelper.ApplyTheme(this);
 
             TaoBangGioHang();
 

@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Globalization;
 using System.Windows.Forms;
@@ -16,6 +15,7 @@ namespace QuanLyBanXoi.GUI
         public frmThanhToan()
         {
             InitializeComponent();
+            ThemeHelper.ApplyTheme(this);
 
             btnXacNhan.Click += btnXacNhan_Click;
             btnHuy.Click += btnHuy_Click;
