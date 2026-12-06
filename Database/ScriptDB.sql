@@ -163,3 +163,13 @@ BEGIN
     );
 END;
 GO
+
+
+USE QuanLyBanXoi;
+GO
+IF COL_LENGTH('dbo.HoaDon', 'TrangThai') IS NULL
+BEGIN
+    ALTER TABLE dbo.HoaDon
+    ADD TrangThai NVARCHAR(50) NOT NULL DEFAULT N'Chờ duyệt';
+END
+GO
