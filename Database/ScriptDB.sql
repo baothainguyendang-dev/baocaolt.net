@@ -96,3 +96,70 @@ SET HoTen = N'Nguyễn Công Tuấn Anh', Quyen = 'Admin'
 WHERE TenDangNhap = 'tanh';
 ALTER DATABASE QuanLyBanXoi SET AUTO_CLOSE OFF;
 GO
+
+
+USE QuanLyBanXoi;
+GO
+
+CREATE TABLE DanhGiaDonHang
+(
+    MaDanhGia INT IDENTITY(1,1) PRIMARY KEY,
+    MaHD INT NOT NULL UNIQUE,
+    SoSao INT NOT NULL CHECK (SoSao BETWEEN 1 AND 5),
+    NhanXet NVARCHAR(500),
+    NgayDanhGia DATETIME DEFAULT GETDATE(),
+
+    CONSTRAINT FK_DanhGia_HoaDon
+    FOREIGN KEY (MaHD) REFERENCES HoaDon(MaHD)
+);
+GO
+
+IF COL_LENGTH('HoaDon', 'MaVanDon') IS NULL
+BEGIN
+    ALTER TABLE HoaDon
+    ADD MaVanDon AS
+    (
+        'XOI' + RIGHT('00000000' +
+        CAST(MaHD AS VARCHAR(8)), 8)
+    ) PERSISTED;
+END;
+GO
+
+-- Tạo chỉ mục duy nhất cho mã vận đơn
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.indexes
+    WHERE name = 'UX_HoaDon_MaVanDon'
+      AND object_id = OBJECT_ID('HoaDon')
+)
+BEGIN
+    CREATE UNIQUE INDEX UX_HoaDon_MaVanDon
+    ON HoaDon(MaVanDon);
+END;
+GO
+
+-- =====================================
+-- 2. TẠO BẢNG ĐÁNH GIÁ ĐƠN HÀNG
+-- =====================================
+
+IF OBJECT_ID('DanhGiaDonHang', 'U') IS NULL
+BEGIN
+    CREATE TABLE DanhGiaDonHang
+    (
+        MaDanhGia INT IDENTITY(1,1) PRIMARY KEY,
+
+        MaHD INT NOT NULL UNIQUE,
+
+        SoSao INT NOT NULL
+            CHECK (SoSao BETWEEN 1 AND 5),
+
+        NhanXet NVARCHAR(500),
+
+        NgayDanhGia DATETIME DEFAULT GETDATE(),
+
+        CONSTRAINT FK_DanhGia_HoaDon
+        FOREIGN KEY (MaHD)
+        REFERENCES HoaDon(MaHD)
+    );
+END;
+GO
