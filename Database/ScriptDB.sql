@@ -44,7 +44,7 @@ INSERT INTO MonXoi (TenMon, LoaiMon, DonGia) VALUES
 (N'Xôi Xéo Hà Nội', N'Xôi mặn', 15000),
 (N'Xôi Trắng Thập Cẩm', N'Xôi mặn', 12000),
 (N'Xôi Gấc Đậu Xanh', N'Xôi ngọt', 20000),
-(N'Xôi Ngô Hành Phi', N'Xôi mặn', 15000),
+(N'Xôi Ngô Hành Phi', N'Xôi mặn', 15000);
 
 INSERT INTO Topping (TenTopping, DonGia) VALUES
 (N'Chả lụa', 8000),
