@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Globalization;
 using System.Windows.Forms;
@@ -13,10 +12,10 @@ namespace QuanLyBanXoi.GUI
         private DataTable _chiTiet;
         private decimal _tongTien = 0;
 
-        // Constructor dùng cho Designer
         public frmThanhToan()
         {
             InitializeComponent();
+            ThemeHelper.ApplyTheme(this);
 
             btnXacNhan.Click += btnXacNhan_Click;
             btnHuy.Click += btnHuy_Click;
@@ -25,7 +24,6 @@ namespace QuanLyBanXoi.GUI
             dtpNgayThanhToan.Value = DateTime.Now;
         }
 
-        // Constructor nhận giỏ hàng từ frmGioHang
         public frmThanhToan(DataTable chiTiet) : this()
         {
             _chiTiet = chiTiet.Copy();
@@ -39,13 +37,15 @@ namespace QuanLyBanXoi.GUI
         {
             _tongTien = 0;
 
+            if (_chiTiet == null)
+                return;
+
             foreach (DataRow row in _chiTiet.Rows)
             {
                 _tongTien += Convert.ToDecimal(row["ThanhTien"]);
             }
         }
 
-        // Tự động tính tiền thừa
         private void txtTienKhachDua_TextChanged(object sender, EventArgs e)
         {
             decimal tienKhachDua;
@@ -75,7 +75,6 @@ namespace QuanLyBanXoi.GUI
             }
         }
 
-        // Xác nhận thanh toán
         private void btnXacNhan_Click(object sender, EventArgs e)
         {
             if (_chiTiet == null || _chiTiet.Rows.Count == 0)
@@ -87,9 +86,7 @@ namespace QuanLyBanXoi.GUI
             string tenKhach = txtTenKhach.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(tenKhach))
-            {
                 tenKhach = "Khách lẻ";
-            }
 
             decimal tienKhachDua;
 
@@ -132,11 +129,22 @@ namespace QuanLyBanXoi.GUI
 
             if (ketQua.Success)
             {
+                // Tạo mã vận đơn từ mã hóa đơn vừa được SQL tạo
+                string maVanDon = "XOI" + ketQua.MaHD.ToString("D8");
+
                 MessageBox.Show(
-                    ketQua.Message,
-                    "Thông báo",
+                    ketQua.Message +
+                    "\n\nMÃ VẬN ĐƠN CỦA BẠN:\n" + maVanDon,
+                    "Thanh toán thành công",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
+
+                // Mở Form tra cứu và truyền mã vận đơn sang
+                using (frmTraCuuDonHang frm =
+                    new frmTraCuuDonHang(maVanDon))
+                {
+                    frm.ShowDialog(this);
+                }
 
                 this.DialogResult = DialogResult.OK;
                 this.Close();
@@ -151,7 +159,6 @@ namespace QuanLyBanXoi.GUI
             }
         }
 
-        // Hủy thanh toán
         private void btnHuy_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;

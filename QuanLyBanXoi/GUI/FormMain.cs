@@ -1,3 +1,4 @@
+
 using System;
 using System.Drawing;
 using System.IO;
@@ -37,7 +38,7 @@ namespace QuanLyBanXoi.GUI
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = Color.FromArgb(250, 246, 238);
 
-            // ================= 1. HEADER BAR =================
+            // HEADER
             Panel pnlHeader = new Panel
             {
                 Dock = DockStyle.Top,
@@ -66,19 +67,26 @@ namespace QuanLyBanXoi.GUI
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
-                Cursor = Cursors.Hand
+                Cursor = Cursors.Hand,
             };
+
             btnDangXuat.FlatAppearance.BorderSize = 0;
+
             btnDangXuat.Click += (s, e) =>
             {
-                if (MessageBox.Show("Bạn có chắc muốn đăng xuất khỏi hệ thống?", "Xác nhận",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show(
+                    "Bạn có chắc muốn đăng xuất khỏi hệ thống?",
+                    "Xác nhận",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     this.Hide();
+
                     using (FormDangNhap frmLogin = new FormDangNhap())
                     {
                         frmLogin.ShowDialog();
                     }
+
                     if (!this.IsDisposed)
                     {
                         this.Close();
@@ -101,7 +109,7 @@ namespace QuanLyBanXoi.GUI
             pnlHeader.Controls.Add(lblUser);
             pnlHeader.Controls.Add(btnDangXuat);
 
-            // ================= 2. MAIN CONTENT (2 CỘT) =================
+            // MAIN CONTENT
             TableLayoutPanel tblBody = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -110,11 +118,12 @@ namespace QuanLyBanXoi.GUI
                 Padding = new Padding(22, 18, 22, 18),
                 BackColor = Color.FromArgb(250, 246, 238)
             };
+
             tblBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34f));
             tblBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 66f));
             tblBody.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
-            // ---------- CỘT TRÁI: POSTER & LỜI CHÀO ----------
+            // POSTER
             Panel pnlPoster = new Panel
             {
                 Dock = DockStyle.Fill,
@@ -161,11 +170,19 @@ namespace QuanLyBanXoi.GUI
                 Padding = new Padding(6)
             };
 
-            string bannerPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "banner.png");
+            string bannerPath = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Images",
+                "banner.png");
+
             if (!File.Exists(bannerPath))
             {
-                bannerPath = Path.Combine(Directory.GetCurrentDirectory(), "Images", "banner.png");
+                bannerPath = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "Images",
+                    "banner.png");
             }
+
             if (File.Exists(bannerPath))
             {
                 picBanner.Image = Image.FromFile(bannerPath);
@@ -176,7 +193,7 @@ namespace QuanLyBanXoi.GUI
             pnlPoster.Controls.Add(lblSubWelcome);
             pnlPoster.Controls.Add(lblWelcome);
 
-            // ---------- CỘT PHẢI: 3 NHÓM CHỨC NĂNG ----------
+            // MENU
             TableLayoutPanel tblMenu = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -184,49 +201,75 @@ namespace QuanLyBanXoi.GUI
                 RowCount = 3,
                 BackColor = Color.FromArgb(250, 246, 238)
             };
-            tblMenu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
-            tblMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 33.33f));
-            tblMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 33.33f));
-            tblMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 33.34f));
 
-            // === NHÓM 1: MENU THỰC ĐƠN ===
-            Panel grp1 = CreateSectionGroup("PHẦN 1: MENU THỰC ĐƠN (Khách hàng / Nhân viên)", Color.FromArgb(41, 128, 185));
+            tblMenu.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Percent, 100f));
+
+            tblMenu.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 33.33f));
+
+            tblMenu.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 33.33f));
+
+            tblMenu.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 33.34f));
+
+            // PHẦN 1
+            Panel grp1 = CreateSectionGroup(
+                "PHẦN 1: MENU THỰC ĐƠN (Khách hàng / Nhân viên)",
+                Color.FromArgb(41, 128, 185));
+
             TableLayoutPanel grid1 = CreateButtonGrid(3);
+
             grid1.Controls.Add(CreateMenuButton(
                 "1. Menu Phân Loại Món Xôi\n(Xôi mặn, Xôi ngọt, Đồ uống)",
                 Color.FromArgb(52, 152, 219),
                 () => MoFormCon(() => new FormMenuThucDon())), 0, 0);
+
             grid1.Controls.Add(CreateMenuButton(
                 "2. Bảng Giá Topping Kèm Theo\n(Chả lụa, Trứng, Lạp xưởng...)",
                 Color.FromArgb(52, 152, 219),
                 () => MoFormCon(() => new FormMenuTopping())), 1, 0);
+
             grid1.Controls.Add(CreateMenuButton(
                 "3. Chi Tiết Hộp Xôi Chọn Topping\n(Tùy chỉnh hộp xôi theo sở thích)",
                 Color.FromArgb(41, 128, 185),
                 () => MoFormCon(() => new FormChiTietHopXoi())), 2, 0);
+
             grp1.Controls.Add(grid1);
             grid1.BringToFront();
 
-            // === NHÓM 2: ĐẶT MÓN & THANH TOÁN (3 FORM) ===
-            Panel grp2 = CreateSectionGroup("PHẦN 2: ĐẶT MÓN & THANH TOÁN (Phục vụ tại quầy)", Color.FromArgb(39, 174, 96));
+            // PHẦN 2
+            Panel grp2 = CreateSectionGroup(
+                "PHẦN 2: ĐẶT MÓN & THANH TOÁN (Phục vụ tại quầy)",
+                Color.FromArgb(39, 174, 96));
+
             TableLayoutPanel grid2 = CreateButtonGrid(3);
+
             grid2.Controls.Add(CreateMenuButton(
                 "1. Giỏ Hàng & Tùy Chỉnh Đơn Hàng\n(Xem món đã chọn, thêm/bớt số lượng)",
                 Color.FromArgb(46, 204, 113),
                 () => MoFormCon(() => new frmGioHang())), 0, 0);
+
             grid2.Controls.Add(CreateMenuButton(
                 "2. Thanh Toán In Hóa Đơn\n(Tính tiền, giảm giá, xuất bill)",
                 Color.FromArgb(39, 174, 96),
                 () => MoFormCon(() => new frmThanhToan())), 1, 0);
+
+            // ĐÃ SỬA: GỌI ĐÚNG frmTraCuuDonHang
             grid2.Controls.Add(CreateMenuButton(
                 "3. Tra Cứu & Đánh Giá Đơn Hàng\n(Xem lịch sử đơn, gửi phản hồi)",
                 Color.FromArgb(22, 160, 133),
-                () => MoFormCon(() => new FormTraCuuDonHang())), 2, 0);
+                () => MoFormCon(() => new frmTraCuuDonHang())), 2, 0);
+
             grp2.Controls.Add(grid2);
             grid2.BringToFront();
 
-            // === NHÓM 3: QUẢN LÝ & DOANH THU ===
-            Panel grp3 = CreateSectionGroup("PHẦN 3: QUẢN LÝ & BÁO CÁO (Quản trị / Doanh thu)", Color.FromArgb(142, 68, 173));
+            // PHẦN 3
+            Panel grp3 = CreateSectionGroup(
+                "PHẦN 3: QUẢN LÝ & BÁO CÁO (Quản trị / Doanh thu)",
+                Color.FromArgb(142, 68, 173));
+
             TableLayoutPanel grid3 = CreateButtonGrid(2);
 
             Button btnQLMon = CreateMenuButton(
@@ -239,22 +282,26 @@ namespace QuanLyBanXoi.GUI
                 Color.FromArgb(142, 68, 173),
                 () => MoFormCon(() => new FormThongKe()));
 
-            if (!_quyen.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+            if (!_quyen.Equals(
+                "Admin",
+                StringComparison.OrdinalIgnoreCase))
             {
                 btnQLMon.Enabled = false;
                 btnQLMon.BackColor = Color.Silver;
+
                 btnThongKe.Enabled = false;
                 btnThongKe.BackColor = Color.Silver;
             }
-
             grid3.Controls.Add(btnQLMon, 0, 0);
             grid3.Controls.Add(btnThongKe, 1, 0);
+
             grp3.Controls.Add(grid3);
             grid3.BringToFront();
 
             tblMenu.Controls.Add(grp1, 0, 0);
             tblMenu.Controls.Add(grp2, 0, 1);
             tblMenu.Controls.Add(grp3, 0, 2);
+            
 
             tblBody.Controls.Add(pnlPoster, 0, 0);
             tblBody.Controls.Add(tblMenu, 1, 0);
@@ -271,7 +318,9 @@ namespace QuanLyBanXoi.GUI
             };
         }
 
-        private Panel CreateSectionGroup(string title, Color titleColor)
+        private Panel CreateSectionGroup(
+            string title,
+            Color titleColor)
         {
             Panel pnl = new Panel
             {
@@ -293,6 +342,7 @@ namespace QuanLyBanXoi.GUI
             };
 
             pnl.Controls.Add(lblTitle);
+
             return pnl;
         }
 
@@ -307,15 +357,23 @@ namespace QuanLyBanXoi.GUI
             };
 
             float pct = 100f / columnCount;
+
             for (int i = 0; i < columnCount; i++)
             {
-                grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, pct));
+                grid.ColumnStyles.Add(
+                    new ColumnStyle(SizeType.Percent, pct));
             }
-            grid.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+
+            grid.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 100f));
+
             return grid;
         }
 
-        private Button CreateMenuButton(string text, Color bgColor, Action onClick)
+        private Button CreateMenuButton(
+            string text,
+            Color bgColor,
+            Action onClick)
         {
             Button btn = new Button
             {
@@ -329,8 +387,10 @@ namespace QuanLyBanXoi.GUI
                 TextAlign = ContentAlignment.MiddleCenter,
                 Cursor = Cursors.Hand
             };
+
             btn.FlatAppearance.BorderSize = 0;
             btn.Click += (s, e) => onClick();
+
             return btn;
         }
 
@@ -346,8 +406,11 @@ namespace QuanLyBanXoi.GUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể mở chức năng này:\n" + ex.Message,
-                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Không thể mở chức năng này:\n" + ex.Message,
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
             }
         }
     }

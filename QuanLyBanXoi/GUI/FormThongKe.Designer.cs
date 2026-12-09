@@ -60,7 +60,6 @@
             label2.Size = new Size(75, 20);
             label2.TabIndex = 1;
             label2.Text = "Đến ngày:";
-           
             // 
             // dtTu
             // 
@@ -72,6 +71,7 @@
             // 
             // dtDen
             // 
+            dtDen.Format = DateTimePickerFormat.Short;
             dtDen.Location = new Point(403, 28);
             dtDen.Name = "dtDen";
             dtDen.Size = new Size(159, 27);
@@ -79,13 +79,15 @@
             // 
             // btnXem
             // 
+            btnXem.BackColor = Color.FromArgb(215, 189, 226);
+            btnXem.FlatStyle = FlatStyle.Flat;
+            btnXem.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnXem.Location = new Point(585, 28);
             btnXem.Name = "btnXem";
             btnXem.Size = new Size(94, 29);
             btnXem.TabIndex = 4;
             btnXem.Text = "Xem";
-            btnXem.UseVisualStyleBackColor = true;
-          
+            btnXem.UseVisualStyleBackColor = false;
             // 
             // lblTong
             // 
@@ -95,42 +97,45 @@
             lblTong.Size = new Size(106, 20);
             lblTong.TabIndex = 5;
             lblTong.Text = "Doanh thu: 0 đ";
-            
             // 
             // btnDuyet
             // 
-            btnDuyet.Location = new Point(57, 94);
+            btnDuyet.BackColor = Color.LightGreen;
+            btnDuyet.FlatStyle = FlatStyle.Flat;
+            btnDuyet.Location = new Point(77, 111);
             btnDuyet.Name = "btnDuyet";
-            btnDuyet.Size = new Size(96, 51);
+            btnDuyet.Size = new Size(96, 34);
             btnDuyet.TabIndex = 6;
             btnDuyet.Text = "Duyệt Đơn";
-            btnDuyet.UseVisualStyleBackColor = true;
-            
+            btnDuyet.UseVisualStyleBackColor = false;
             // 
             // btnHoanThanh
             // 
-            btnHoanThanh.Location = new Point(204, 94);
+            btnHoanThanh.BackColor = Color.LightSkyBlue;
+            btnHoanThanh.FlatStyle = FlatStyle.Flat;
+            btnHoanThanh.Location = new Point(215, 111);
             btnHoanThanh.Name = "btnHoanThanh";
-            btnHoanThanh.Size = new Size(105, 51);
+            btnHoanThanh.Size = new Size(105, 34);
             btnHoanThanh.TabIndex = 7;
             btnHoanThanh.Text = "Hoàn Thành";
-            btnHoanThanh.UseVisualStyleBackColor = true;
-            
+            btnHoanThanh.UseVisualStyleBackColor = false;
             // 
             // btnHuy
             // 
-            btnHuy.Location = new Point(372, 94);
+            btnHuy.BackColor = Color.LightCoral;
+            btnHuy.FlatStyle = FlatStyle.Flat;
+            btnHuy.Location = new Point(355, 111);
             btnHuy.Name = "btnHuy";
-            btnHuy.Size = new Size(94, 51);
+            btnHuy.Size = new Size(103, 34);
             btnHuy.TabIndex = 8;
             btnHuy.Text = "Hủy Đơn";
-            btnHuy.UseVisualStyleBackColor = true;
-
+            btnHuy.UseVisualStyleBackColor = false;
             // 
             // dgvDon
             // 
             dgvDon.AllowUserToAddRows = false;
             dgvDon.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDon.BackgroundColor = Color.White;
             dgvDon.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDon.Location = new Point(57, 176);
             dgvDon.Name = "dgvDon";
@@ -139,12 +144,12 @@
             dgvDon.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDon.Size = new Size(756, 161);
             dgvDon.TabIndex = 9;
-           
             // 
             // dgvChiTiet
             // 
             dgvChiTiet.AllowUserToAddRows = false;
             dgvChiTiet.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvChiTiet.BackgroundColor = Color.White;
             dgvChiTiet.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvChiTiet.Location = new Point(57, 367);
             dgvChiTiet.Name = "dgvChiTiet";
@@ -158,6 +163,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ButtonFace;
             ClientSize = new Size(952, 504);
             Controls.Add(dgvChiTiet);
             Controls.Add(dgvDon);
@@ -171,8 +177,8 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "FormThongKe";
-            Text = "Form1";
-         
+            Text = "Báo Cáo Doanh Thu - Quán Xôi Bà Béo ";
+            Load += FormThongKe_Load;
             ((System.ComponentModel.ISupportInitialize)dgvDon).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvChiTiet).EndInit();
             ResumeLayout(false);

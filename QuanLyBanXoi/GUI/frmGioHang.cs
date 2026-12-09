@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using QuanLyBanXoi.BUS;
@@ -13,9 +12,13 @@ namespace QuanLyBanXoi.GUI
 
         private DataTable dtGioHang = new DataTable();
 
+        // Lưu dòng đang được chọn để sửa
+        private DataRow _dongDangSua = null;
+
         public frmGioHang()
         {
             InitializeComponent();
+            ThemeHelper.ApplyTheme(this);
 
             TaoBangGioHang();
 
@@ -25,6 +28,32 @@ namespace QuanLyBanXoi.GUI
             btnXoa.Click += btnXoa_Click;
             btnLamMoi.Click += btnLamMoi_Click;
             btnThanhToan.Click += btnThanhToan_Click;
+
+            // Tránh chọn trùng cả xôi và nước cùng lúc
+            cboMonXoi.SelectedIndexChanged += cboMonXoi_SelectedIndexChanged;
+            cboTopping.SelectedIndexChanged += cboTopping_SelectedIndexChanged;
+            cboNuoc.SelectedIndexChanged += cboNuoc_SelectedIndexChanged;
+        }
+
+        private void cboMonXoi_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cboMonXoi.SelectedIndex != -1)
+                cboNuoc.SelectedIndex = -1;
+        }
+
+        private void cboTopping_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cboTopping.SelectedIndex != -1)
+                cboNuoc.SelectedIndex = -1;
+        }
+
+        private void cboNuoc_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cboNuoc.SelectedIndex != -1)
+            {
+                cboMonXoi.SelectedIndex = -1;
+                cboTopping.SelectedIndex = -1;
+            }
         }
 
         // Tạo bảng giỏ hàng
@@ -34,6 +63,7 @@ namespace QuanLyBanXoi.GUI
 
             dtGioHang.Columns.Add("MaMon", typeof(int));
             dtGioHang.Columns.Add("MaTopping", typeof(int));
+            dtGioHang.Columns.Add("LaNuoc", typeof(bool));
             dtGioHang.Columns.Add("TenMon", typeof(string));
             dtGioHang.Columns.Add("TenTopping", typeof(string));
             dtGioHang.Columns.Add("DonGiaMon", typeof(decimal));
@@ -46,6 +76,7 @@ namespace QuanLyBanXoi.GUI
 
             dgvGioHang.Columns["MaMon"].Visible = false;
             dgvGioHang.Columns["MaTopping"].Visible = false;
+            dgvGioHang.Columns["LaNuoc"].Visible = false;
 
             dgvGioHang.Columns["TenMon"].HeaderText = "Tên món";
             dgvGioHang.Columns["TenTopping"].HeaderText = "Topping";
@@ -59,7 +90,7 @@ namespace QuanLyBanXoi.GUI
             dgvGioHang.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
         }
 
-        // Kiểm tra một món có phải nước uống không
+        // Kiểm tra món có phải nước uống không
         private bool LaNuocUong(DataRow row)
         {
             string loai = row["LoaiMon"].ToString().ToLower();
@@ -71,9 +102,7 @@ namespace QuanLyBanXoi.GUI
                 loai.Contains("uong") ||
                 loai.Contains("drink") ||
                 loai.Contains("beverage"))
-            {
                 return true;
-            }
 
             if (ten.Contains("nước") ||
                 ten.Contains("nuoc") ||
@@ -87,14 +116,12 @@ namespace QuanLyBanXoi.GUI
                 ten.Contains("sinh tố") ||
                 ten.Contains("sinh to") ||
                 ten.Contains("cacao"))
-            {
                 return true;
-            }
 
             return false;
         }
 
-        // Tách danh sách xôi và nước uống
+        // Tách danh sách xôi và nước
         private DataTable LocDanhSachMon(DataTable bang, bool layNuoc)
         {
             DataTable ketQua = bang.Clone();
@@ -121,7 +148,6 @@ namespace QuanLyBanXoi.GUI
                 DataTable dtMon = _monBUS.LayDanhSachMon();
                 DataTable dtTopping = _toppingBUS.LayDanhSachTopping();
 
-                // Danh sách xôi
                 DataTable dtXoi = LocDanhSachMon(dtMon, false);
 
                 cboMonXoi.DataSource = dtXoi;
@@ -129,7 +155,6 @@ namespace QuanLyBanXoi.GUI
                 cboMonXoi.ValueMember = "MaMon";
                 cboMonXoi.SelectedIndex = -1;
 
-                // Danh sách nước
                 DataTable dtNuoc = LocDanhSachMon(dtMon, true);
 
                 cboNuoc.DataSource = dtNuoc;
@@ -137,7 +162,6 @@ namespace QuanLyBanXoi.GUI
                 cboNuoc.ValueMember = "MaMon";
                 cboNuoc.SelectedIndex = -1;
 
-                // Danh sách topping
                 DataView viewTopping = dtTopping.DefaultView;
                 viewTopping.RowFilter = "[TrangThai] = 'Còn hàng'";
 
@@ -164,27 +188,102 @@ namespace QuanLyBanXoi.GUI
             }
         }
 
-        // Thêm món vào giỏ hàng
+        // Đưa thông tin món đang chọn lên khu vực gọi món
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            if (dgvGioHang.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn món cần sửa!");
+                return;
+            }
+
+            DataRowView rowView =
+                dgvGioHang.CurrentRow.DataBoundItem as DataRowView;
+
+            if (rowView == null)
+                return;
+
+            _dongDangSua = rowView.Row;
+
+            int maMon = Convert.ToInt32(_dongDangSua["MaMon"]);
+            int maTopping = Convert.ToInt32(_dongDangSua["MaTopping"]);
+            bool laNuoc = Convert.ToBoolean(_dongDangSua["LaNuoc"]);
+            int soLuong = Convert.ToInt32(_dongDangSua["SoLuong"]);
+
+            nudSoLuong.Value = soLuong;
+
+            if (laNuoc)
+            {
+                cboMonXoi.SelectedIndex = -1;
+                cboTopping.SelectedIndex = -1;
+                cboNuoc.SelectedValue = maMon;
+            }
+            else
+            {
+                cboNuoc.SelectedIndex = -1;
+                cboMonXoi.SelectedValue = maMon;
+                if (maTopping > 0)
+                    cboTopping.SelectedValue = maTopping;
+                else
+                    cboTopping.SelectedIndex = -1;
+            }
+
+            // Khóa chọn món khi đang sửa số lượng
+            cboMonXoi.Enabled = false;
+            cboTopping.Enabled = false;
+            cboNuoc.Enabled = false;
+
+            btnThem.Text = "CẬP NHẬT GIỎ";
+
+            MessageBox.Show(
+                "Đã đưa món lên phần gọi món. Hãy sửa số lượng rồi bấm CẬP NHẬT GIỎ!");
+        }
+
+        // Thêm món hoặc cập nhật món đang sửa
         private void btnThem_Click(object sender, EventArgs e)
         {
+            int soLuong = Convert.ToInt32(nudSoLuong.Value);
+
+            // ĐANG SỬA MÓN CŨ
+            if (_dongDangSua != null)
+            {
+                decimal giaMonCu =
+                    Convert.ToDecimal(_dongDangSua["DonGiaMon"]);
+
+                decimal giaToppingCu =
+                    Convert.ToDecimal(_dongDangSua["DonGiaTopping"]);
+
+                _dongDangSua["SoLuong"] = soLuong;
+
+                _dongDangSua["ThanhTien"] =
+                    (giaMonCu + giaToppingCu) * soLuong;
+
+                LamMoiKhuVucGoiMon();
+                CapNhatTongTien();
+
+                MessageBox.Show("Cập nhật số lượng thành công!");
+                return;
+            }
+
+            // THÊM MÓN MỚI
             int maMon;
             int maTopping;
+            bool laNuoc;
             string tenMon;
             string tenTopping;
             decimal giaMon;
             decimal giaTopping;
 
-            int soLuong = Convert.ToInt32(nudSoLuong.Value);
-
-            // Nếu đã chọn nước thì thêm nước, không cần topping
             if (cboNuoc.SelectedIndex != -1)
             {
-                DataRowView nuoc = cboNuoc.SelectedItem as DataRowView;
+                DataRowView nuoc =
+                    cboNuoc.SelectedItem as DataRowView;
 
                 if (nuoc == null) return;
 
                 maMon = Convert.ToInt32(nuoc["MaMon"]);
                 maTopping = 0;
+                laNuoc = true;
 
                 tenMon = nuoc["TenMon"].ToString();
                 tenTopping = "";
@@ -194,7 +293,6 @@ namespace QuanLyBanXoi.GUI
             }
             else
             {
-                // Nếu không chọn nước thì thêm xôi
                 if (cboMonXoi.SelectedIndex == -1)
                 {
                     MessageBox.Show("Vui lòng chọn món xôi hoặc nước uống!");
@@ -207,13 +305,17 @@ namespace QuanLyBanXoi.GUI
                     return;
                 }
 
-                DataRowView mon = cboMonXoi.SelectedItem as DataRowView;
-                DataRowView topping = cboTopping.SelectedItem as DataRowView;
+                DataRowView mon =
+                    cboMonXoi.SelectedItem as DataRowView;
+
+                DataRowView topping =
+                    cboTopping.SelectedItem as DataRowView;
 
                 if (mon == null || topping == null) return;
 
                 maMon = Convert.ToInt32(mon["MaMon"]);
                 maTopping = Convert.ToInt32(topping["MaTopping"]);
+                laNuoc = false;
 
                 tenMon = mon["TenMon"].ToString();
                 tenTopping = topping["TenTopping"].ToString();
@@ -222,7 +324,6 @@ namespace QuanLyBanXoi.GUI
                 giaTopping = Convert.ToDecimal(topping["DonGia"]);
             }
 
-            // Kiểm tra món đã tồn tại trong giỏ chưa
             DataRow dongCu = null;
 
             foreach (DataRow row in dtGioHang.Rows)
@@ -240,62 +341,35 @@ namespace QuanLyBanXoi.GUI
                 int soLuongMoi =
                     Convert.ToInt32(dongCu["SoLuong"]) + soLuong;
 
+                if (soLuongMoi > 100)
+                {
+                    MessageBox.Show("Số lượng không được vượt quá 100!");
+                    return;
+                }
+
                 dongCu["SoLuong"] = soLuongMoi;
                 dongCu["ThanhTien"] =
                     (giaMon + giaTopping) * soLuongMoi;
             }
             else
             {
-                decimal thanhTien =
-                    (giaMon + giaTopping) * soLuong;
-
                 dtGioHang.Rows.Add(
                     maMon,
                     maTopping,
+                    laNuoc,
                     tenMon,
                     tenTopping,
                     giaMon,
                     giaTopping,
                     soLuong,
-                    thanhTien);
+                    (giaMon + giaTopping) * soLuong
+                );
             }
 
             CapNhatTongTien();
-
-            // Làm mới lựa chọn
-            cboMonXoi.SelectedIndex = -1;
-            cboTopping.SelectedIndex = -1;
-            cboNuoc.SelectedIndex = -1;
-            nudSoLuong.Value = 1;
+            LamMoiKhuVucGoiMon();
 
             MessageBox.Show("Đã thêm sản phẩm vào giỏ hàng!");
-        }
-
-        // Sửa số lượng
-        private void btnSua_Click(object sender, EventArgs e)
-        {
-            if (dgvGioHang.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn món cần sửa!");
-                return;
-            }
-
-            DataRowView row =
-                dgvGioHang.CurrentRow.DataBoundItem as DataRowView;
-
-            if (row == null) return;
-
-            int soLuong = Convert.ToInt32(nudSoLuong.Value);
-
-            decimal giaMon = Convert.ToDecimal(row["DonGiaMon"]);
-            decimal giaTopping = Convert.ToDecimal(row["DonGiaTopping"]);
-
-            row["SoLuong"] = soLuong;
-            row["ThanhTien"] = (giaMon + giaTopping) * soLuong;
-
-            CapNhatTongTien();
-
-            MessageBox.Show("Đã cập nhật số lượng!");
         }
 
         // Xóa món
@@ -319,19 +393,41 @@ namespace QuanLyBanXoi.GUI
                     dgvGioHang.CurrentRow.DataBoundItem as DataRowView;
 
                 if (row != null)
+                {
+                    if (_dongDangSua == row.Row)
+                    {
+                        LamMoiKhuVucGoiMon();
+                    }
+
                     dtGioHang.Rows.Remove(row.Row);
+                }
 
                 CapNhatTongTien();
             }
         }
 
-        // Làm mới
-        private void btnLamMoi_Click(object sender, EventArgs e)
+        // Làm mới khu vực gọi món
+        private void LamMoiKhuVucGoiMon()
         {
+            _dongDangSua = null;
+
+            btnThem.Text = "THÊM VÀO GIỎ";
+
+            cboMonXoi.Enabled = true;
+            cboTopping.Enabled = true;
+            cboNuoc.Enabled = true;
+
             cboMonXoi.SelectedIndex = -1;
             cboTopping.SelectedIndex = -1;
             cboNuoc.SelectedIndex = -1;
+
             nudSoLuong.Value = 1;
+        }
+
+        // Nút làm mới
+        private void btnLamMoi_Click(object sender, EventArgs e)
+        {
+            LamMoiKhuVucGoiMon();
         }
 
         // Cập nhật tổng tiền
@@ -352,12 +448,19 @@ namespace QuanLyBanXoi.GUI
             lblSoMon.Text = "SỐ MÓN: " + tongSoLuong;
         }
 
-        // Mở Form thanh toán riêng
+        // Mở Form thanh toán
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
             if (dtGioHang.Rows.Count == 0)
             {
                 MessageBox.Show("Giỏ hàng đang trống!");
+                return;
+            }
+
+            // Nếu đang sửa dở thì không cho thanh toán
+            if (_dongDangSua != null)
+            {
+                MessageBox.Show("Vui lòng cập nhật món đang sửa trước khi thanh toán!");
                 return;
             }
 
@@ -368,11 +471,7 @@ namespace QuanLyBanXoi.GUI
                     dtGioHang.Clear();
 
                     CapNhatTongTien();
-
-                    cboMonXoi.SelectedIndex = -1;
-                    cboTopping.SelectedIndex = -1;
-                    cboNuoc.SelectedIndex = -1;
-                    nudSoLuong.Value = 1;
+                    LamMoiKhuVucGoiMon();
 
                     MessageBox.Show("Đã hoàn tất đơn hàng!");
                 }

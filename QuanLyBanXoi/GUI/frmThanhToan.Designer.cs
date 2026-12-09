@@ -161,7 +161,7 @@
             // 
             btnXacNhan.Location = new Point(190, 395);
             btnXacNhan.Name = "btnXacNhan";
-            btnXacNhan.Size = new Size(230, 40);
+            btnXacNhan.Size = new Size(244, 40);
             btnXacNhan.TabIndex = 13;
             btnXacNhan.Text = "XÁC NHẬN THANH TOÁN";
             btnXacNhan.UseVisualStyleBackColor = true;
@@ -170,7 +170,7 @@
             // 
             btnHuy.Location = new Point(440, 398);
             btnHuy.Name = "btnHuy";
-            btnHuy.Size = new Size(100, 34);
+            btnHuy.Size = new Size(112, 34);
             btnHuy.TabIndex = 14;
             btnHuy.Text = "HỦY";
             btnHuy.UseVisualStyleBackColor = true;

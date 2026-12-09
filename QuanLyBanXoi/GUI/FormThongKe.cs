@@ -71,5 +71,10 @@ namespace QuanLyBanXoi.GUI
                 MessageBox.Show(ex.Message, "Lỗi");
             }
         }
+
+        private void FormThongKe_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
