@@ -32,10 +32,10 @@
 - **Kỹ thuật áp dụng:** Kiến trúc 3 lớp (`DTO` - `BUS` - `DAL`) kết nối SQL Server qua ADO.NET; truyền dữ liệu phiên đăng nhập bằng `TaiKhoanDTO`; phân quyền động theo vai trò (`Admin` / `NhanVien`); quản lý mở Form con an toàn qua `Func<Form>` chống lỗi `ObjectDisposedException` và bố cục responsive bằng `TableLayoutPanel`.
 - **Hình ảnh minh họa Giao diện:**
 
-![Giao diện Đăng nhập hệ thống](docs/login_main.png)
+!![Giao diện Đăng nhập hệ thống](QuanLyBanXoi/Images/login_main.png)
 *Mô tả: Màn hình đăng nhập xác thực tài khoản từ cơ sở dữ liệu SQL Server.*
 
-![Giao diện Trang chủ FormMain](docs/form_main.png)
+!![Giao diện Đăng nhập hệ thống](QuanLyBanXoi/Images/login_main.png)
 *Mô tả: Trang chủ Quán Xôi Bà Béo chia 3 nhóm chức năng rõ ràng và tự động khóa/mở quyền Quản trị theo tài khoản đăng nhập.*
 
 ---
