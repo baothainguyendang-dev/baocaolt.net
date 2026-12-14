@@ -311,12 +311,3 @@ git merge develop
 > **Mục tiêu cuối cùng:** Cả nhóm hoàn thiện ứng dụng **Quán Xôi Bà Béo** bằng C# WinForms và SQL Server đúng phân công, chạy ổn định trên máy demo và nộp báo cáo đầy đủ, chính xác.
 
 ---
-```
-## Ảnh Banner 
-![Banner](Screenshots/banner.png)
-
-## Ảnh Màn hình đăng nhập
-![Màn hình đăng nhập](Screenshots/login_main.png)
-
-## Ảnh Màn hình chính
-![Màn hình chính](Screenshots/form_main.png)
